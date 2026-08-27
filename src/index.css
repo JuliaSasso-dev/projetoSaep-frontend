@@ -1,0 +1,97 @@
+:root {
+  --cor-fundo-perfil: #333333;
+  --cor-fundo-cabecalho: #333333;
+  --cor-texto-claro: #FFFFFF;
+  --cor-pagina-ativa: #483DAD;
+  --cor-curtida-ativa: #FF0000;
+  --cor-borda: #333333;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+}
+
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== PERFIL ===== */
+.perfil {
+  background-color: var(--cor-fundo-perfil);
+  color: var(--cor-texto-claro);
+  width: 280px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.perfil__imagem {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.perfil__nome {
+  margin-top: 12px;
+  font-size: 1.1rem;
+}
+
+.perfil__stats {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.perfil__botao-atividade {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--cor-texto-claro);
+  color: var(--cor-texto-claro);
+  cursor: pointer;
+}
+
+.perfil__botao-atividade:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.perfil__rodape {
+  margin-top: auto;
+  text-align: center;
+}
+
+.perfil__redes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.perfil__redes svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--cor-texto-claro);
+}
+
+.icone-curtido {
+  fill: var(--cor-curtida-ativa);
+}
+
+.paginacao__ativa {
+  background-color: var(--cor-pagina-ativa); /* #483DAD, regra 5.2 */
+  color: var(--cor-texto-claro);
+}
