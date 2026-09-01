@@ -1,8 +1,7 @@
-// src/components/Perfil/Perfil.jsx
 import InstagramIcon from '../assets/instagram.svg?react';
 import TiktokIcon from '../assets/tiktok.svg?react';
 
-function Perfil({ dados, logado, onLogout }) {
+function Perfil({ dados, logado, onLogout, onLoginClick }) {
   return (
     <aside className="perfil">
       <img
@@ -23,20 +22,26 @@ function Perfil({ dados, logado, onLogout }) {
         </div>
       </div>
 
-      {/* regra 3 (seção 1.1) / 1.3 (seção 1.3): botão "Atividade" só
-          habilitado quando o usuário está logado */}
+      {
+
+      }
       <button className="perfil__botao-atividade" disabled={!logado}>
         Atividade
       </button>
 
-      {logado && (
+      {logado ? (
         <button className="perfil__logout" onClick={onLogout}>
           Logout
         </button>
+      ) : (
+        <button className="perfil__botao-login" onClick={onLoginClick}>
+          Login
+        </button>
       )}
 
-      {/* regra 4 / 4.1 / 4.2: rodapé fixo na parte inferior, fundo #333333,
-          fonte #FFFFFF, nome + ícones + copyright */}
+      {
+
+      }
       <footer className="perfil__rodape">
         <p>SAEPSaúde</p>
         <div className="perfil__redes">

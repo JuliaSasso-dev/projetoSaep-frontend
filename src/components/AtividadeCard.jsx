@@ -1,4 +1,3 @@
-// src/components/AtividadeCard.jsx
 import { useState } from 'react';
 import api from '../services/api';
 import CoracaoIcon from '../assets/coracao.svg?react';
@@ -11,10 +10,10 @@ function formatarData(dataISO) {
   const dd = String(data.getDate()).padStart(2, '0');
   const mes = String(data.getMonth() + 1).padStart(2, '0');
   const ano = String(data.getFullYear()).slice(-2);
-  return `${hh}:${mm} - ${dd}/${mes}/${ano}`; // regra 6.1.1: HH:MM - DD/MM/YY
+  return `${hh}:${mm} - ${dd}/${mes}/${ano}`;
 }
 
-function AtividadeCard({ atividade, logado }) {
+function AtividadeCard({ atividade, logado, onRequireLogin }) {
   const [curtido, setCurtido] = useState(atividade.curtidoPeloUsuario);
   const [totalCurtidas, setTotalCurtidas] = useState(atividade.totalCurtidas);
   const [mostrarComentario, setMostrarComentario] = useState(false);
@@ -22,57 +21,71 @@ function AtividadeCard({ atividade, logado }) {
   const [erroComentario, setErroComentario] = useState('');
 
   async function handleCurtir() {
-    // regra 8: curtir exige login (o botão nem chama isso se !logado, mas
-    // reforçar aqui evita chamada indevida caso o disabled falhe por algum motivo)
-    if (!logado) return;
-
+    if (!logado) return onRequireLogin();
     const res = await api.post(`/likes/${atividade.id}/toggle`);
     setCurtido(res.data.curtiu);
     setTotalCurtidas(res.data.totalCurtidas);
   }
 
+  function handleClicarComentario() {
+    if (!logado) return onRequireLogin();
+    setMostrarComentario(!mostrarComentario);
+  }
+
   async function handleEnviarComentario() {
-    // regra 4.3: aviso se vazio
-    if (!textoComentario.trim()) {
-      setErroComentario('não é possível enviar um comentário vazio');
-      return;
-    }
-    await api.post(`/comments/${atividade.id}`, { texto: textoComentario });
+    const texto = textoComentario.trim();
+    if (!texto) return setErroComentario('não é possível enviar um comentário vazio');
+    if (texto.length <= 2) return setErroComentario('o comentário deve ter mais de 2 caracteres');
+
+    await api.post(`/comments/${atividade.id}`, { texto });
     setTextoComentario('');
     setErroComentario('');
     setMostrarComentario(false);
   }
 
   return (
-    <div className="atividade-card">
-      <h3 className="atividade-card__titulo">{atividade.tipo}</h3>
+    <div className="atividade-row">
+      <div className="atividade-row__principal">
+        <div className="atividade-row__tipo">
+          <span className="atividade-row__badge">{atividade.tipo}</span>
+          <h3>{atividade.tipo}</h3>
+        </div>
 
-      <div className="atividade-card__usuario">
-        <img src={`http://localhost:3000/uploads/${atividade.usuario.imagem}`} alt={atividade.usuario.nome} />
-        <span>{atividade.usuario.nome}</span>
-      </div>
+        <div className="atividade-row__usuario">
+          <img src={`http://localhost:3000/uploads/${atividade.usuario.imagem}`} alt={atividade.usuario.nome} />
+          <span>{atividade.usuario.nome}</span>
+        </div>
 
-      <div className="atividade-card__stats">
-        <div><strong>{atividade.distanciaKm} km</strong><span>Distância</span></div>
-        <div><strong>{atividade.duracaoHoras}</strong><span>Duração</span></div>
-        <div><strong>{atividade.calorias}</strong><span>Calorias</span></div>
-      </div>
+        <div className="atividade-row__stat">
+          <strong>{atividade.distanciaKm} km</strong>
+          <span>Distância</span>
+        </div>
+        <div className="atividade-row__stat">
+          <strong>{atividade.duracaoHoras}</strong>
+          <span>Duração</span>
+        </div>
+        <div className="atividade-row__stat">
+          <strong>{atividade.calorias}</strong>
+          <span>Calorias</span>
+        </div>
 
-      <span className="atividade-card__data">{formatarData(atividade.createdAt)}</span>
-
-      <div className="atividade-card__interacoes">
-        <button onClick={handleCurtir} disabled={!logado}>
-          <CoracaoIcon className={curtido ? 'icone-curtido' : ''} />
-          {totalCurtidas}
-        </button>
-        <button onClick={() => setMostrarComentario(!mostrarComentario)} disabled={!logado}>
-          <ComentarioIcon />
-          {atividade.totalComentarios}
-        </button>
+        <div className="atividade-row__lado-direito">
+          <span className="atividade-row__data">{formatarData(atividade.createdAt)}</span>
+          <div className="atividade-row__interacoes">
+            <button onClick={handleCurtir}>
+              <CoracaoIcon className={curtido ? 'icone-curtido' : ''} />
+              {totalCurtidas}
+            </button>
+            <button onClick={handleClicarComentario}>
+              <ComentarioIcon />
+              {atividade.totalComentarios}
+            </button>
+          </div>
+        </div>
       </div>
 
       {mostrarComentario && (
-        <div className="atividade-card__form-comentario">
+        <div className="atividade-row__form-comentario">
           <input
             type="text"
             placeholder="Escrever um comentário..."

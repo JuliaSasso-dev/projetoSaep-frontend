@@ -1,10 +1,12 @@
-// src/components/Paginacao.jsx
-function Paginacao({ paginaAtual, totalPaginas, onMudarPagina }) {
+function Paginacao({ paginaAtual, totalPaginas, onMudarPagina, logado }) {
   const paginas = Array.from({ length: totalPaginas }, (_, i) => i + 1);
 
   return (
     <div className="paginacao">
-      <button onClick={() => onMudarPagina(paginaAtual - 1)} disabled={paginaAtual === 1}>
+      <button
+        onClick={() => onMudarPagina(paginaAtual - 1)}
+        disabled={logado && paginaAtual === 1}
+      >
         Anterior
       </button>
 
@@ -18,7 +20,10 @@ function Paginacao({ paginaAtual, totalPaginas, onMudarPagina }) {
         </button>
       ))}
 
-      <button onClick={() => onMudarPagina(paginaAtual + 1)} disabled={paginaAtual === totalPaginas}>
+      <button
+        onClick={() => onMudarPagina(paginaAtual + 1)}
+        disabled={logado && paginaAtual === totalPaginas}
+      >
         Próximo
       </button>
     </div>

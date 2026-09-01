@@ -3,10 +3,12 @@ import { useAuth } from './hooks/useAuth';
 import api from './services/api';
 import Perfil from './components/Perfil';
 import Feed from './components/Feed';
+import LoginModal from './components/LoginModal';
 
 function App() {
   const { usuario, carregando, login, logout } = useAuth();
   const [empresa, setEmpresa] = useState(null);
+  const [mostrarLogin, setMostrarLogin] = useState(false);
 
   useEffect(() => {
     api.get('/empresa').then((res) => setEmpresa(res.data));
@@ -21,9 +23,18 @@ function App() {
   return (
     <div className="app-container">
       {dadosPerfil && (
-        <Perfil dados={dadosPerfil} logado={!!usuario} onLogout={logout} />
+        <Perfil
+          dados={dadosPerfil}
+          logado={!!usuario}
+          onLogout={logout}
+          onLoginClick={() => setMostrarLogin(true)}
+        />
       )}
-      <Feed logado={!!usuario} />
+      <Feed logado={!!usuario} onRequireLogin={() => setMostrarLogin(true)} />
+
+      {mostrarLogin && (
+        <LoginModal onLogin={login} onFechar={() => setMostrarLogin(false)} />
+      )}
     </div>
   );
 }
